@@ -2,6 +2,7 @@ import getpass
 import os
 import sys
 import subprocess
+import re
 
 def clear_screen():
     os.system("clear")
@@ -139,8 +140,9 @@ def step_6_user():
         print("User Creation")
         username = input("Enter username for the new user:\n").strip().lower()
         
-        if not username or username == "root":
-            print("\nError: Invalid username. Press Enter to try again.")
+        if username in ("root", "nobody", ".", "..") or not re.fullmatch(
+                r"[a-zA-Z0-9_.][a-zA-Z0-9_.-]{0,30}", username):
+            print("\nError: invalid username.")
             input()
             continue
             
@@ -256,7 +258,7 @@ def step_8_install(lang, tz, username, user_password_hash, zram):
 
   i18n.defaultLocale = "{lang}";
 
-  users.users.{username} = {{
+  users.users."{username}" = {{
     isNormalUser = true;
     description = "{username}";
     extraGroups = [ "networkmanager" "wheel" ];
