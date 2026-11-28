@@ -28,7 +28,7 @@ The project is just getting started. I’d welcome any support or feedback.
    cd Eselanix
    nix-build '<nixpkgs/nixos>' -A config.system.build.isoImage -I nixos-config=./iso.nix
    ```
-3. After a successful build, the .iso file will be located in the `result/iso` directory.
+3. After a successful build, the .iso file will be located in the `result/iso/` directory.
    ```bash
    ls -lh result/iso/
    ```
