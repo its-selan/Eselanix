@@ -1,3 +1,8 @@
+<div align="center">
+  <h1>Eselanix</h1>
+  <img src="https://github.com/its-selan/Eselanix/blob/main/logo.png" alt="Описание картинки" width="300">
+</div>
+
 Hi! This is Eselanix.
 It’s a NixOS-based distribution.
 The idea is simple:
