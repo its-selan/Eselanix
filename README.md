@@ -3,6 +3,7 @@
   <img src="https://github.com/its-selan/Eselanix/blob/main/assets/logo.png" width="300">
 </div>
 
+## About the project:
 Hi! This is Eselanix.
 It’s a NixOS-based distribution.
 The idea is simple:
@@ -17,6 +18,22 @@ The project is just getting started. I’d welcome any support or feedback.
 По состоянию на осень 2026 года главная особенность дистрибутива — собственный скрипт установки, упрощающий развертывание системы (да-да, привет пользователям Arch).
 Проект только начинает развиваться. Буду рад любой поддержке и обратной связи.
 
+## Build:
+1. Installing Nix (if you are using NixOS, you can skip this step) Important: after this, you need to restart the terminal or run `exec $SHELL`.
+    ```bash
+    sh <(curl -L https://nixos.org) --daemon
+    ```
+2. ```bash
+   git clone https://github.com/its-selan/Eselanix.git
+   cd Eselanix
+   nix-build '<nixpkgs/nixos>' -A config.system.build.isoImage -I nixos-config=./iso.nix
+   ```
+3. After a successful build, the .iso file will be located in the `result/iso` directory.
+   ```bash
+   ls -lh result/iso/
+   ```
+ 
+ 
 LICENSE: GPL-3.0
  
  
