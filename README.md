@@ -1,6 +1,6 @@
 <div align="center">
   <h1>Eselanix</h1>
-  <img src="https://github.com/its-selan/Eselanix/blob/main/logo.png" alt="Описание картинки" width="300">
+  <img src="https://github.com/its-selan/Eselanix/blob/main/logo.png" width="300">
 </div>
 
 Hi! This is Eselanix.
