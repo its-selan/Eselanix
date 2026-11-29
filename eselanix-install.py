@@ -12,6 +12,20 @@ def clear_screen():
 def step_1_welcome():
     clear_screen()
     print("Welcome to Eselanix-install")
+
+    if not os.path.isdir("/sys/firmware/efi"):
+        while True:
+            print("WARNING: you booted in Legacy BIOS mode.")
+            print("Eselanix will not boot after installation. Continue with the installation? (not recommended)")
+            choice = input("\nContinue anyway? (yes/n):\n").strip()
+            if choice == "n" or choice == "N":
+                print("\nInstallation aborted. Exiting...")
+                sys.exit(0)
+            elif choice == "yes":
+                break
+            else:
+                print("\nError: type 'yes' or 'n'. Press Enter to try again.")
+                input()
     input("Press any key to continue...")
 
 def step_2_language():
@@ -56,7 +70,7 @@ def step_3_disks():
             print("\nError: this is the disk Eselanix is running from.")
             input()
             continue
-        
+
         if disk_input:
 
             full_disk_path = f"/dev/{disk_input}"
