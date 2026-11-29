@@ -21,7 +21,7 @@ The project is just getting started. I’d welcome any support or feedback.
 ## Build:
 1. Installing Nix (if you are using NixOS, you can skip this step) Important: after this, you need to restart the terminal or run `exec $SHELL`.
     ```bash
-    sh <(curl -L https://nixos.org) --daemon
+    sh <(curl -L https://nixos.org/nix/install) --daemon
     ```
 2. ```bash
    git clone https://github.com/its-selan/Eselanix.git
