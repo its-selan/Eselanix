@@ -32,6 +32,16 @@ def step_2_language():
             input()
 
 def step_3_disks():
+
+    live_disk = None
+    try:
+        live_disk = subprocess.run(
+            'lsblk -s -r -n -o NAME "$(findmnt -n -o SOURCE /iso)"',
+            shell=True, capture_output=True, text=True, check=True,
+        ).stdout.split()[-1]
+    except Exception:
+        pass
+
     while True:
         clear_screen()
         print("Disks and partitions")
@@ -40,6 +50,12 @@ def step_3_disks():
         subprocess.run(['lsblk', '-d', '-o', 'NAME,SIZE'])
         
         disk_input = input("\nEnter the name of the drive (e.g., sda or nvme0n1):\n").strip()
+        disk_input = disk_input.removeprefix("/dev/")
+
+        if live_disk and disk_input.startswith(live_disk):
+            print("\nError: this is the disk Eselanix is running from.")
+            input()
+            continue
         
         if disk_input:
 

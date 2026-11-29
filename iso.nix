@@ -37,8 +37,7 @@
   '';
 
   isoImage.isoBaseName = lib.mkForce "Eselanix-1.0.2-x86_64-linux";
-  isoImage.volumeID = lib.mkForce "Eselanix-1.0.2-x86_64-linux.iso";
-  isoImage.isoName = lib.mkForce "Eselanix-1.0.2-x86_64-linux.iso";
+  isoImage.volumeID = lib.mkForce "eselanix-1.0.2-x86_64";
 
   environment.etc."eselanix-install.py".text = builtins.readFile ./eselanix-install.py;
   environment.etc."branding.nix".text = builtins.readFile ./branding.nix;
